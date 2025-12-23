@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель пользователя</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Моя панель</h1>
+            <button onclick="logout()" class="btn btn-secondary">Выход</button>
+        </header>
+        <nav class="nav-tabs">
+            <a href="/user/dashboard.html" class="active">Главная</a>
+            <a href="/user/equipment.html">Доступное оборудование</a>
+            <a href="/user/rentals.html">Мои аренды</a>
+        </nav>
+        <main>
+            <h2>Добро пожаловать!</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Активных аренд</h3>
+                    <p id="activeRentals">-</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Всего аренд</h3>
+                    <p id="totalRentals">-</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="/js/auth.js"></script>
+    <script src="/js/user.js"></script>
+    <script>
+        checkAuth();
+        if (isAdmin()) {
+            window.location.href = '/admin/dashboard.html';
+        }
+        loadUserStats();
+    </script>
+</body>
+</html>
+

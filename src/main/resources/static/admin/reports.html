@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отчеты</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Отчеты о доходах и убытках</h1>
+            <button onclick="logout()" class="btn btn-secondary">Выход</button>
+        </header>
+        <nav class="nav-tabs">
+            <a href="/admin/dashboard.html">Главная</a>
+            <a href="/admin/users.html">Пользователи</a>
+            <a href="/admin/equipment.html">Оборудование</a>
+            <a href="/admin/reports.html" class="active">Отчеты</a>
+        </nav>
+        <main>
+            <div class="toolbar">
+                <label>Начальная дата:
+                    <input type="date" id="startDate">
+                </label>
+                <label>Конечная дата:
+                    <input type="date" id="endDate">
+                </label>
+                <button onclick="loadReports()" class="btn btn-primary">Загрузить отчет</button>
+                <button onclick="loadCompletedReports()" class="btn btn-primary">Только завершенные</button>
+            </div>
+            <table id="reportsTable" class="data-table">
+                <thead>
+                    <tr>
+                        <th>Пользователь</th>
+                        <th>Количество аренд</th>
+                        <th>Общий доход</th>
+                        <th>Общие убытки</th>
+                        <th>Чистый доход</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </main>
+    </div>
+    <script src="/js/auth.js"></script>
+    <script src="/js/admin.js"></script>
+    <script>
+        checkAuth();
+        if (!isAdmin()) {
+            window.location.href = '/user/dashboard.html';
+        }
+        loadReports();
+    </script>
+</body>
+</html>
+

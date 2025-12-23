@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление оборудованием</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Управление оборудованием</h1>
+            <button onclick="logout()" class="btn btn-secondary">Выход</button>
+        </header>
+        <nav class="nav-tabs">
+            <a href="/admin/dashboard.html">Главная</a>
+            <a href="/admin/users.html">Пользователи</a>
+            <a href="/admin/equipment.html" class="active">Оборудование</a>
+            <a href="/admin/reports.html">Отчеты</a>
+        </nav>
+        <main>
+            <div class="toolbar">
+                <button onclick="showAddEquipmentModal()" class="btn btn-primary">Добавить оборудование</button>
+            </div>
+            <table id="equipmentTable" class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Название</th>
+                        <th>Тип</th>
+                        <th>Статус</th>
+                        <th>Цена аренды</th>
+                        <th>Износ %</th>
+                        <th>Серийный номер</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </main>
+    </div>
+
+    <!-- Modal для добавления/редактирования оборудования -->
+    <div id="equipmentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeEquipmentModal()">&times;</span>
+            <h2 id="equipmentModalTitle">Добавить оборудование</h2>
+            <form id="equipmentForm">
+                <input type="hidden" id="equipmentId">
+                <div class="form-group">
+                    <label for="equipmentName">Название:</label>
+                    <input type="text" id="equipmentName" required>
+                </div>
+                <div class="form-group">
+                    <label for="equipmentType">Тип:</label>
+                    <input type="text" id="equipmentType">
+                </div>
+                <div class="form-group">
+                    <label for="equipmentStatus">Статус:</label>
+                    <select id="equipmentStatus" required>
+                        <option value="AVAILABLE">Доступно</option>
+                        <option value="RENTED">В аренде</option>
+                        <option value="MAINTENANCE">На ремонте</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="equipmentRentalPrice">Базовая цена аренды (за день):</label>
+                    <input type="number" id="equipmentRentalPrice" step="0.01" min="0" required>
+                    <small>Базовый доход от оборудования. Фактический доход зависит от износа: при износе до 60% доход уменьшается, при износе более 60% становится отрицательным.</small>
+                </div>
+                <div class="form-group">
+                    <label for="equipmentPurchaseDate">Дата покупки:</label>
+                    <input type="date" id="equipmentPurchaseDate">
+                </div>
+                <div class="form-group">
+                    <label for="equipmentWear">Износ (%):</label>
+                    <input type="number" id="equipmentWear" min="0" max="100" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="equipmentSerialNumber">Серийный номер:</label>
+                    <input type="text" id="equipmentSerialNumber">
+                </div>
+                <div class="form-group">
+                    <label for="equipmentDescription">Описание:</label>
+                    <textarea id="equipmentDescription" rows="3"></textarea>
+                </div>
+                <div id="equipmentModalErrorMessage" class="error-message"></div>
+                <button type="submit" class="btn btn-primary">Сохранить</button>
+                <button type="button" onclick="closeEquipmentModal()" class="btn btn-secondary">Отмена</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/admin.js"></script>
+    <script>
+        checkAuth();
+        if (!isAdmin()) {
+            window.location.href = '/user/dashboard.html';
+        }
+        loadEquipment();
+        document.getElementById('equipmentForm').addEventListener('submit', saveEquipment);
+    </script>
+</body>
+</html>
+
